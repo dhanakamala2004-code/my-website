@@ -1,0 +1,99 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #ffe6f0, #ffd6eb);
+    font-family: 'Georgia', serif;
+}
+
+h2 {
+    color: #ff2e88;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px pink;
+}
+
+.wheel-wrapper {
+    position: relative;
+    width: 320px;
+    height: 320px;
+}
+
+.pointer {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 30px;
+    z-index: 10;
+}
+
+.wheel {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 10px solid #ff4d94;
+    position: relative;
+    overflow: hidden;
+    transition: transform 5s ease-out;
+    background: conic-gradient(
+        #ffb3d9 0deg 72deg,
+        #ff80bf 72deg 144deg,
+        #ffb3d9 144deg 216deg,
+        #ff80bf 216deg 288deg,
+        #ffb3d9 288deg 360deg
+    );
+    box-shadow: 0 0 30px rgba(255, 0, 130, 0.5);
+}
+/* 5 equal slices (72deg each) */
+.s1 { transform: rotate(0deg) skewY(-18deg); background: #ffb3d9; }
+.s2 { transform: rotate(72deg) skewY(-18deg); background: #ff80bf; }
+.s3 { transform: rotate(144deg) skewY(-18deg); background: #ffb3d9; }
+.s4 { transform: rotate(216deg) skewY(-18deg); background: #ff80bf; }
+.s5 { transform: rotate(288deg) skewY(-18deg); background: #ffb3d9; }
+
+button {
+    margin-top: 30px;
+    padding: 14px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg,#ff5fa2,#ff2e88);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 20px pink;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#result {
+    margin-top: 20px;
+    font-size: 22px;
+    color: #d63384;
+    min-height: 40px;
+    text-align: center;
+}
+.label {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    font-weight: bold;
+    color: #800040;
+    font-size: 15px;
+}
+
+.l1 { transform: rotate(36deg); }
+.l2 { transform: rotate(108deg); }
+.l3 { transform: rotate(180deg); }
+.l4 { transform: rotate(252deg); }
+.l5 { transform: rotate(324deg); }
+
+.label::after {
+    content: attr(data-text);
+}

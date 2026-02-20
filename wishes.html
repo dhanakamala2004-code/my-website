@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Love Letter 💖</title>
+<link rel="stylesheet" href="wishstyle.css">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+</head>
+
+<body onclick="openFullscreen()">
+    <!-- Audio only (hidden video) -->
+     <audio id="bgMusic" src="maruvarthai.mp3.mp3" loop></audio>
+
+<div class="card">
+    <h1>My Love 💖</h1>
+    <p id="text"></p>
+    <div class="signature">Forever Yours</div>
+    <button onclick="start()">Read Again 💌</button>
+</div>
+
+<script>
+    function openFullscreen(){
+    if(document.documentElement.requestFullscreen){
+        document.documentElement.requestFullscreen();
+    }
+       const music = document.getElementById("bgMusic");
+    music.play();
+}
+const message = `I don’t know how life made me meet you,
+but somehow… you became my life.
+
+The days I spent with you were golden,
+and now they live inside me as beautiful memories —
+you walking into the store and opening the door with that smile when u see me,
+me saying goodbye to you through the glass.
+
+I laughed more when I was with you than I ever did before.
+
+Even if those moments are gone,
+let’s create new ones together.
+
+I don’t want you just for today or tomorrow…
+I want you forever.`;
+
+let i = 0;
+const speed = 40;
+const textBox = document.getElementById("text");
+
+function start(){
+    textBox.innerHTML = "";
+    i = 0;
+    type();
+}
+
+function type(){
+    if(i < message.length){
+        textBox.innerHTML += message.charAt(i);
+        i++;
+        setTimeout(type, speed);
+    }
+}
+start();
+setTimeout(()=>{
+    window.location.href = "spin1.html";
+},25000);
+
+/* floating hearts */
+setInterval(()=>{
+    const existingHearts = document.querySelectorAll(".heart");
+    if(existingHearts.length >= 6) return; // ❗ max 6 hearts only
+
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (25 + Math.random()*20) + "px";
+    heart.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),6000);
+},1000);
+</script>
+
+</body>
+</html>

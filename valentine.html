@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+<link rel="stylesheet" href="wishstyle.css">
+</head>
+
+<body>
+    <audio id="bgMusic" autoplay loop>
+    <source src="remo_love_bgm.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <div class="buttons">
+        <button id="yes" onclick="window.location.href='index.html'">Yes 💘</button>
+        <button id="no">No ❌</button>
+    </div>
+</div>
+
+<script>
+let isFullscreen = false;
+
+/* Fullscreen on first tap */
+document.body.addEventListener('click', function(){
+    if(!isFullscreen){
+        if(document.documentElement.requestFullscreen){
+            document.documentElement.requestFullscreen();
+        }
+        document.getElementById("bgMusic").play();
+        isFullscreen = true;
+    }
+},{once:true});
+
+/* Move NO button */
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("click", moveButton);
+
+function moveButton(){
+    const padding = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.position = "absolute";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+</script>
+
+</body>
+</html>

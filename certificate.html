@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love Certificate</title>
+<link rel="stylesheet" href="certificate.css">
+</head>
+
+<body class="page2" onclick="openFullscreen()">
+
+<div class="certificate">
+    <h2>💍 Love Agreement Certificate 💍</h2>
+    <p>
+    By signing this certificate, you are not just becoming my boyfriend —  
+    you are choosing to be my safe place, my favorite person,  
+    and the one I want to grow old with 😌❤️  
+    <br><br>
+    This promise is not for today or tomorrow…  
+    it is for every sunrise we will see together,  
+    every fight we will survive,  
+    every dream we will build side by side 💕  
+    <br><br>
+    Loving you means choosing you even on hard days,  
+    holding your hand when the world feels heavy,  
+    and believing in “us” when everything else feels uncertain.  
+    <br><br>
+    Once your name is written here, it means my heart has chosen you  
+    again and again — in this life and in every life after this 💍  
+</p>
+
+    <input type="text" id="nameInput" placeholder="Enter your name" class="input-box">
+    <br><br>
+    <button class="sign-btn" onclick="checkName()">Sign Certificate ✍️</button>
+
+    <p id="result" style="margin-top:20px;font-weight:bold;"></p>
+</div>
+
+<script>
+function openFullscreen() {
+  let elem = document.documentElement;
+
+  if (elem.requestFullscreen) {
+    elem.requestFullscreen();
+  } else if (elem.webkitRequestFullscreen) { // Safari
+    elem.webkitRequestFullscreen();
+  } else if (elem.msRequestFullscreen) { // IE11
+    elem.msRequestFullscreen();
+  }
+}
+
+function checkName(){
+    let name = document.getElementById("nameInput").value.trim().toLowerCase();
+    let result = document.getElementById("result");
+
+    if(name === "kamal"){
+        result.innerHTML = "💖 Kamal, you have officially signed for a lifetime with me! 💍<br>Now no escape, no refund, only love 😘";
+        result.style.color = "green";
+    }
+    else if(name === ""){
+        result.innerHTML = "Heyy 😤 at least type your name!";
+        result.style.color = "red";
+    }
+    else{
+        result.innerHTML = "😂 Sorry " + name + ", this love contract is only for Kamal.<br>Application rejected. Go fall in love somewhere else 💔";
+        result.style.color = "crimson";
+    }
+}
+</script>
+
+</body>
+</html>
